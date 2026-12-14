@@ -925,6 +925,12 @@ input[type="date"]::-webkit-calendar-picker-indicator{
         <div class="input-group" id="parcelGroup" data-page-node-id="Vv8EgNUuCsiNvvhr4KhHqf">
           <div class="input-label" data-i18n="daily_deliveries" data-page-node-id="2W4aQVcnxlEOwa1HH0xegH">📦 今日送貨件數 <span class="en" data-page-node-id="Pi7Wp1PDulAt4DkCDWhxSt">Deliveries</span></div>
           <input type="number" class="input-field" id="dailyDeliveries" placeholder="45" inputmode="numeric" min="0" data-page-node-id="DnhcjSi3NBhEq3lWJmjHXJ">
+          <div class="input-label" data-i18n="daily_rate" style="margin-top:10px">💰 每件貨件報酬 <span class="en">Rate / Delivery</span></div>
+          <div class="input-prefix-wrap">
+            <span class="input-prefix">£</span>
+            <input type="number" class="input-field" id="dailyRate" placeholder="0.90" inputmode="decimal" min="0" step="0.01">
+          </div>
+          <div class="input-hint" data-i18n="daily_rate_hint">只套用呢一筆紀錄；儲存後會重置返設定入面嘅預設報酬，唔會改到設定值。</div>
         </div>
         <div class="input-group" id="directGroup" style="display:none" data-page-node-id="QeRlDw1nr1HFx7qrJxnv0G">
           <div class="input-label" data-i18n="daily_direct_income" data-page-node-id="PZXgejQ34VRpq5GOLTJ5B0">📥 總收入 <span class="en" data-page-node-id="w2GlPr619ADruqyERTvGZr">Total Income (£)</span></div>
@@ -1403,7 +1409,7 @@ input[type="date"]::-webkit-calendar-picker-indicator{
 
       <div class="card" data-page-node-id="vtyGARBCUx5YAddWAOoC53">
         <div class="card-title" data-i18n="pay_table_title" data-page-node-id="9UaI2RACAbkc0udnndVl9k">📋 每週出糧表 <span class="en" data-page-node-id="GP1NySQurvlS09jEdjASvd">Weekly Pay Table</span></div>
-        <div class="field-hint" data-i18n="pay_table_hint" data-page-node-id="0gO365HrCsVVDwx9zlgltk">「件數」同「應出糧」由你啲每日紀錄自動加埋（每週一至六）。出糧日 = 工作週六之後兩個星期五（即兩星期後出糧）。你淨係要喺「實際出糧」填老細匯咗幾多，App 自動對比你預計應出，話你知有冇出少錢。</div>
+        <div class="field-hint" data-i18n="pay_table_hint" data-page-node-id="0gO365HrCsVVDwx9zlgltk">「件數」同「應出糧」由你啲每日紀錄自動加埋（每週一至日，計埋星期日）。出糧日 = 工作週六之後兩個星期五（即兩星期後出糧）。你淨係要喺「實際出糧」填老細匯咗幾多，App 自動對比你預計應出，話你知有冇出少錢。</div>
         <div class="pay-month-bar" id="payMonthBar" style="display:none" data-page-node-id="WCk83sC8F3Gy85HV3Qy2h7"></div>
         <div class="table-scroll" data-page-node-id="D3IFHVetPy4cg1PpPSJzBI">
           <table class="pay-table" id="payTable" data-page-node-id="07j692dfxZht6lE1A0BEaQ">
@@ -1761,6 +1767,8 @@ const I18N = {
   daily_week_net: { zh:'本週收入<span class="en">Week Income</span>', en:'Week Income' },
   daily_add_record: { zh:'新增每日紀錄 <span class="en">Add Daily Record</span>', en:'Add Daily Record' },
   daily_deliveries: { zh:'📦 今日送貨件數 <span class="en">Deliveries</span>', en:'📦 Deliveries' },
+  daily_rate: { zh:'💰 每件貨件報酬 <span class="en">Rate / Delivery</span>', en:'💰 Rate / Delivery' },
+  daily_rate_hint: { zh:'只套用呢一筆紀錄；儲存後會重置返設定入面嘅預設報酬，唔會改到設定值。', en:'Applies to this record only; resets to the Settings default after saving. The saved default rate is not changed.' },
   daily_gross: { zh:'總收入 <span class="en">Gross Income</span>', en:'Gross Income' },
   daily_net: { zh:'今日收入 <span class="en">Income</span>', en:'Income' },
   daily_income_mode: { zh:'💷 收入方式 <span class="en">Income Method</span>', en:'💷 Income Method' },
@@ -1990,9 +1998,9 @@ const I18N = {
   /* --- Payroll (Weekly) Page --- */
   nav_pay: { zh:'每週出糧', en:'Weekly Pay' },
   pay_title: { zh:'💷 每週出糧', en:'💷 Weekly Pay' },
-  pay_subtitle: { zh:'每週一至六為期 · 兩星期後星期五出糧', en:'Weekly (Mon–Sat) · paid on the Friday 2 weeks later' },
+  pay_subtitle: { zh:'每週一至日為期 · 兩星期後星期五出糧', en:'Weekly (Mon–Sun) · paid on the Friday 2 weeks later' },
   pay_table_title: { zh:'📋 每週出糧表 <span class="en">Weekly Pay Table</span>', en:'📋 Weekly Pay Table' },
-  pay_table_hint: { zh:'「件數」同「應出糧」由你啲每日紀錄自動加埋（每週一至六）。出糧日 = 工作週六之後兩個星期五（即兩星期後出糧）。你淨係要喺「實際出糧」填老細匯咗幾多，App 自動對比你預計應出，話你知有冇出少錢。', en:'Items & expected pay are auto-summed from your Mon–Sat daily records. Pay day = the Friday two weeks after the week\'s Saturday. Just enter the actual amount paid; the app compares and flags any shortfall.' },
+  pay_table_hint: { zh:'「件數」同「應出糧」由你啲每日紀錄自動加埋（每週一至日，計埋星期日）。出糧日 = 工作週六之後兩個星期五（即兩星期後出糧）。你淨係要喺「實際出糧」填老細匯咗幾多，App 自動對比你預計應出，話你知有冇出少錢。', en:'Items & expected pay are auto-summed from your Mon–Sun daily records (including Sunday). Pay day = the Friday two weeks after the week\'s Saturday. Just enter the actual amount paid; the app compares and flags any shortfall.' },
   pay_col_week: { zh:'出糧日 (五)<span class="en">Pay Fri</span>', en:'Pay Fri' },
   pay_col_range: { zh:'涵蓋星期<span class="en">Week</span>', en:'Week' },
   pay_col_items: { zh:'件數<span class="en">Items</span>', en:'Items' },
@@ -2948,6 +2956,9 @@ function renderDailyPage(){
     bmInput.value = (DB.settings.avgBusinessMilesPerDay > 0) ? DB.settings.avgBusinessMilesPerDay : '';
   }
 
+  const rateEl = document.getElementById('dailyRate');
+  if(rateEl && !rateEl.value && !editingDailyDate) resetRateInput();
+
   updateWeeklyStats();
   updateDailyPreview();
   renderDailyRecords();
@@ -2986,7 +2997,7 @@ function updateDailyPreview(){
     return;
   }
 
-  const rate = DB.settings.ratePerDelivery;
+  const rate = getRateInput();
   const gross = mode === 'direct' ? directIncome : deliveries * rate;
 
   document.getElementById('dailyPreview').style.display = 'block';
@@ -2994,10 +3005,23 @@ function updateDailyPreview(){
   document.getElementById('previewNet').textContent = fmt(gross);
 }
 
+// 每件報酬：表單個別改動只套用當前一筆，唔寫入 DB.settings 預設；清空／無效就回落去設定預設
+function getRateInput(){
+  const el = document.getElementById('dailyRate');
+  const v = el ? parseFloat(el.value) : NaN;
+  return (!isNaN(v) && v >= 0) ? v : DB.settings.ratePerDelivery;
+}
+function resetRateInput(){
+  const el = document.getElementById('dailyRate');
+  if(el) el.value = DB.settings.ratePerDelivery;
+}
+
 // Live preview listeners
 document.getElementById('dailyDeliveries').addEventListener('input', updateDailyPreview);
 document.getElementById('dailyDirectIncome').addEventListener('input', updateDailyPreview);
 document.getElementById('dailyDate').addEventListener('change', updateDailyPreview);
+const rateEl = document.getElementById('dailyRate');
+if(rateEl) rateEl.addEventListener('input', updateDailyPreview);
 
 let incomeModeCurrent = 'parcel';
 let editingDailyDate = null;
@@ -3034,7 +3058,9 @@ function saveDailyRecord(e){
     return;
   }
   const bmRaw0 = parseFloat(document.getElementById('dailyBusinessMiles').value) || 0;
-  if(deliveries < 0 || directIncome < 0 || bmRaw0 < 0){
+  const rateRawEl = document.getElementById('dailyRate');
+  const rateRaw = rateRawEl && rateRawEl.value !== '' ? parseFloat(rateRawEl.value) : NaN;
+  if(deliveries < 0 || directIncome < 0 || bmRaw0 < 0 || (!isNaN(rateRaw) && rateRaw < 0)){
     alert((currentLang === 'en') ? 'Values cannot be negative.' : '數值唔可以係負數。');
     return;
   }
@@ -3048,7 +3074,7 @@ function saveDailyRecord(e){
   const dupIdx = DB.dailyRecords.findIndex(r => r.date === dateStr);
   if(dupIdx >= 0 && dateStr !== editingDailyDate && !confirm(t('alert_dup_daily'))) return;
 
-  const rate = DB.settings.ratePerDelivery;
+  const rate = getRateInput();
   const gross = mode === 'direct' ? directIncome : deliveries * rate;
   const net = gross;
 
@@ -3084,6 +3110,7 @@ function saveDailyRecord(e){
   document.getElementById('dailyDeliveries').value = '';
   document.getElementById('dailyDirectIncome').value = '';
   document.getElementById('dailyBusinessMiles').value = '';
+  resetRateInput();
   document.getElementById('dailyPreview').style.display = 'none';
   resetIncomeModeToDefault();
 
@@ -3110,11 +3137,15 @@ function editDailyRecord(date){
   if(r.incomeMode === 'direct'){
     document.getElementById('dailyDirectIncome').value = r.directIncome || 0;
     document.getElementById('dailyDeliveries').value = '';
+    resetRateInput();
   } else {
     document.getElementById('dailyDeliveries').value = r.deliveries || 0;
     document.getElementById('dailyDirectIncome').value = '';
+    const rateEl = document.getElementById('dailyRate');
+    if(rateEl) rateEl.value = (r.ratePerDelivery != null && r.ratePerDelivery >= 0) ? r.ratePerDelivery : DB.settings.ratePerDelivery;
   }
   document.getElementById('dailyBusinessMiles').value = r.businessMiles || '';
+  updateDailyPreview();
   const btn = document.querySelector('#page-daily .btn-primary[onclick^="saveDailyRecord"]');
   if(btn) btn.textContent = t('daily_update');
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -3126,10 +3157,14 @@ function cloneLastDaily(){
   setIncomeMode(last.incomeMode || 'parcel');
   if(last.incomeMode === 'direct'){
     document.getElementById('dailyDirectIncome').value = last.directIncome || 0;
+    resetRateInput();
   } else {
     document.getElementById('dailyDeliveries').value = last.deliveries || 0;
+    const rateEl = document.getElementById('dailyRate');
+    if(rateEl) rateEl.value = (last.ratePerDelivery != null && last.ratePerDelivery >= 0) ? last.ratePerDelivery : DB.settings.ratePerDelivery;
   }
   document.getElementById('dailyBusinessMiles').value = last.businessMiles || '';
+  updateDailyPreview();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -3471,9 +3506,9 @@ function ldate(s){
   const p = String(s).split('-').map(Number);
   return new Date(p[0], (p[1]||1) - 1, p[2]||1);
 }
-// 工作週：每週星期一(一)至星期六(六)。出糧日 = 該週六之後兩個星期五（即兩星期後嘅星期五）。
+// 工作週：每週星期一(一)至星期日(日)。出糧日 = 該週六之後兩個星期五（即兩星期後嘅星期五）。
 // 每張每日紀錄歸入「出糧星期五」作為週 key（貼合用家按糧單日期記錄）。
-// 反推：出糧星期五 − 13 日 = 工作週六；− 18 日 = 工作週一。
+// 反推：出糧星期五 − 13 日 = 工作週六；− 18 日 = 工作週一；− 12 日 = 工作週日。
 function mondayOf(d){
   const x = ldate(d); x.setHours(0,0,0,0);
   const back = (x.getDay() + 6) % 7; // Mon=0, Tue=1 ... Sun=6
@@ -3493,17 +3528,18 @@ function payFridayForDate(dateStr){
   fri.setDate(fri.getDate() + 13);
   return ymd(fri);
 }
-// 由出糧星期五反推所屬工作週（週一 ~ 週六）
+// 由出糧星期五反推所屬工作週（週一 ~ 週日）
 function workWeekRange(payFridayStr){
   const pf = ldate(payFridayStr); pf.setHours(0,0,0,0);
-  const sat = new Date(pf); sat.setDate(sat.getDate() - 13); // 工作週六
+  const sat = new Date(pf); sat.setDate(sat.getDate() - 13); // 工作週六（用嚟定出糧日）
+  const sun = new Date(sat); sun.setDate(sun.getDate() + 1);  // 工作週日（計入出糧）
   const mon = new Date(pf); mon.setDate(mon.getDate() - 18); // 工作週一
-  return { mon, sat };
+  return { mon, sat, sun };
 }
-// dateStr 呢度係「出糧星期五」；加總佢對應工作週（週一~週六）嘅每日紀錄
+// dateStr 呢度係「出糧星期五」；加總佢對應工作週（週一~週日）嘅每日紀錄
 function weekSum(dateStr){
-  const { mon, sat } = workWeekRange(dateStr);
-  const m0 = mon.getTime(), s1 = sat.getTime();
+  const { mon, sun } = workWeekRange(dateStr);
+  const m0 = mon.getTime(), s1 = sun.getTime();
   let items = 0, expected = 0;
   (DB.dailyRecords || []).forEach(r => {
     const t = ldate(r.date).getTime();
@@ -3529,7 +3565,7 @@ function buildPayWeeks(){
     const saved = (DB.payrollRecords || []).find(p => p.date === w);
     return {
       date: w,
-      range: ymd(workWeekRange(w).mon) + ' – ' + ymd(workWeekRange(w).sat),
+      range: ymd(workWeekRange(w).mon) + ' – ' + ymd(workWeekRange(w).sun),
       items: sum.items,
       expected: sum.expected,
       actual: saved ? saved.actual : null,
